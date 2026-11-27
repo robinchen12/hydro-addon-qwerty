@@ -1,0 +1,49 @@
+{% extends "layout/basic.html" %}
+
+{% block content %}
+<div class="row">
+  <div class="medium-12 columns">
+    <div class="section">
+      <div class="section__header">
+        <h1 class="section__title">{{ _('练习排行榜') }}</h1>
+        <div class="section__tools">
+          <a href="{{ url('qwerty') }}" class="button rounded">{{ _('返回练习') }}</a>
+        </div>
+      </div>
+      <div class="section__body">
+        {% if not rows|length %}
+          <div class="empty">{{ _('还没有练习记录，快去试试吧') }}</div>
+        {% else %}
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:60px;">#</th>
+              <th>{{ _('用户') }}</th>
+              <th>{{ _('掌握词汇') }}</th>
+              <th>{{ _('最佳速度(CPM)') }}</th>
+              <th>{{ _('正确率') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for row in rows %}
+            <tr>
+              <td>
+                {% if row.rank == 1 %}<span style="font-size:18px;">🥇</span>
+                {% elif row.rank == 2 %}<span style="font-size:18px;">🥈</span>
+                {% elif row.rank == 3 %}<span style="font-size:18px;">🥉</span>{% endif %}
+                {{ row.rank }}
+              </td>
+              <td><strong>{{ row.uname }}</strong></td>
+              <td>{{ row.mastered }}</td>
+              <td>{{ row.bestCpm }}</td>
+              <td>{{ row.acc }}%</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

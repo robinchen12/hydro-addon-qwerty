@@ -1,0 +1,20 @@
+{% extends "layout/basic.html" %}
+
+{% block content %}
+{# 数据由服务端注入；交互逻辑在 public/qwerty/qwerty.js（版本号用于击穿缓存，由 _versions/release.mjs 自动同步） #}
+<script>
+  {# 必须加 |safe：否则 Nunjucks 自动转义会把引号变成 &quot;，内联脚本直接语法错误 #}
+  window.__QWERTY__ = {{ { dicts: dicts, progress: progress } | json | safe }};
+</script>
+<div class="row" data-sticky-parent>
+  <div class="medium-12 columns">
+    <div class="section">
+      <div class="section__body">
+        <div id="qwerty-app"></div>
+        <noscript><p class="text-muted">{{ _('需要开启 JavaScript 才能进行打字练习。') }}</p></noscript>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="/qwerty/qwerty.js?v=qwerty-1.2.0"></script>
+{% endblock %}

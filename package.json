@@ -1,0 +1,9 @@
+{
+    "name": "qwerty",
+    "version": "1.2.0",
+    "description": "Hydro 打字练习插件（源自 qwerty-learner，仅保留 C++/Python 编程词库，支持每个账号独立练习进度）",
+    "main": "index.ts",
+    "author": "Lingma",
+    "license": "AGPL-3.0",
+    "keywords": ["hydrooj", "addon", "qwerty-learner", "typing", "crosscode"]
+}
